@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple PPT</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 50px;
+            box-sizing: border-box;
+        }
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide active">
+    <h1>Slide 1</h1>
+    <p>Welcome to my presentation</p>
+</div>
+
+<div class="slide">
+    <h1>Slide 2</h1>
+    <p>About the project</p>
+</div>
+
+<div class="slide">
+    <h1>Slide 3</h1>
+    <p>Thank You!</p>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+document.addEventListener("keydown", function(e) {
+    slides[current].classList.remove("active");
+
+    if (e.key === "ArrowRight") {
+        current = (current + 1) % slides.length;
+    } else if (e.key === "ArrowLeft") {
+        current = (current - 1 + slides.length) % slides.length;
+    }
+
+    slides[current].classList.add("active");
+});
+</script>
+
+</body>
+</html>
